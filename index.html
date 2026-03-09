@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Memory game</title>
+
+<style>
+button{
+width:100px;
+height:40px;
+margin:3px;
+font-size:18px;
+}
+#check{
+width: 300px;
+height:35px;
+font-size:18px;
+margin-top:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<button onclick="random()">ДАР</button>
+
+<h2 id="result"></h2>
+
+<input type="text" id="check">
+
+<br><br>
+
+<button onclick="add(1)">1</button>
+<button onclick="add(2)">2</button>
+<button onclick="add(3)">3</button>
+<br>
+
+<button onclick="add(4)">4</button>
+<button onclick="add(5)">5</button>
+<button onclick="add(6)">6</button>
+<br>
+
+<button onclick="add(7)">7</button>
+<button onclick="add(8)">8</button>
+<button onclick="add(9)">9</button>
+<br>
+
+<button onclick="add(0)">0</button>
+<button onclick="clearInput()">C</button>
+<br>
+<button onclick="shalga()">ШАЛГАХ</button>
+
+<script>
+
+let num = 0;
+
+function random() {
+
+num = Math.floor(Math.random() * (20000 - 10000 + 1)) + 10000;
+
+document.getElementById("result").innerHTML = num;
+
+setTimeout(function(){
+
+document.getElementById("result").innerHTML = "";
+
+},100);
+
+}
+
+function add(n){
+
+document.getElementById("check").value += n;
+
+}
+
+function clearInput(){
+
+document.getElementById("check").value = "";
+
+}
+
+function shalga(){
+
+let utga = Number(document.getElementById("check").value);
+
+if(utga == num){
+
+alert("Зөв байна");
+
+}else{
+
+alert("Буруу. Зөв нь " + num);
+
+}
+
+document.getElementById("check").value="";
+
+}
+
+</script>
+
+</body>
+</html>
